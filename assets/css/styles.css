@@ -293,8 +293,8 @@ body.is-energizing #cinematic-bg-container {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: min(78vw, 52vh, 380px) !important;
-  height: min(78vw, 52vh, 380px) !important;
+  width: min(82vw, 64vh, 520px) !important;
+  height: min(82vw, 64vh, 520px) !important;
   aspect-ratio: 1 / 1 !important;
   pointer-events: none;
 }
@@ -326,10 +326,10 @@ body.is-energizing #cinematic-bg-container {
 
 /* O Glifo do Sigilo (Centralizado) */
 .central-sacred-sigil {
-  width: auto;
-  height: auto;
-  max-width: 62% !important;
-  max-height: 78% !important;
+  width: 76% !important;
+  height: 86% !important;
+  max-width: 76% !important;
+  max-height: 86% !important;
   object-fit: contain !important;
   margin: auto !important;
   display: block !important;
@@ -1031,8 +1031,8 @@ html, body {
 
   /* Halo Central & Sigilo em Proporção Áurea Harmônica */
   .sigils-overlay-layer {
-    width: min(68vw, 38vh, 275px) !important;
-    height: min(68vw, 38vh, 275px) !important;
+    width: min(78vw, 48vh, 360px) !important;
+    height: min(78vw, 48vh, 360px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
@@ -1041,8 +1041,10 @@ html, body {
   }
 
   .central-sacred-sigil {
-    max-width: 68% !important;
-    max-height: 74% !important;
+    width: 78% !important;
+    height: 84% !important;
+    max-width: 78% !important;
+    max-height: 84% !important;
   }
 
   /* Modais em Portrait */
@@ -1108,8 +1110,8 @@ html, body {
 
   /* Halo Central em Landscape: Perfeita Centralização e Proporção */
   .sigils-overlay-layer {
-    width: min(48vh, 26vw, 190px) !important;
-    height: min(48vh, 26vw, 190px) !important;
+    width: min(58vh, 34vw, 260px) !important;
+    height: min(58vh, 34vw, 260px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
@@ -1118,8 +1120,10 @@ html, body {
   }
 
   .central-sacred-sigil {
-    max-width: 66% !important;
-    max-height: 72% !important;
+    width: 76% !important;
+    height: 82% !important;
+    max-width: 76% !important;
+    max-height: 82% !important;
   }
 
   /* Modais Compactos em Landscape */
