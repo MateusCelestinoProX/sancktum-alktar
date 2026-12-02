@@ -11,11 +11,9 @@ class BackgroundEngine {
     this.currentMode = localStorage.getItem('sancktum_bg_mode') || 'mode1';
     this.currentCategory = '';
     this.currentImages = [];
-    this.currentIndex = 0;
+    this.currentIndex = -1;
     this.slideTimeout = null;
-    this.cleanupTimeout = null;
     this.displayDuration = 3000; // 3 segundos por imagem
-    this.maxVideoDuration = 10000; // Máximo de 10 segundos por vídeo
     this.isPaused = false;
 
     this.dimOpacity = 0.52; // Escurecimento padrão para contraste sagrado
@@ -55,12 +53,10 @@ class BackgroundEngine {
       <div id="bg-layer-a" class="bg-cinematic-layer">
         <div class="bg-ambient-fill"></div>
         <img class="bg-main-image" alt="" decoding="async" />
-        <video class="bg-main-video" muted playsinline preload="auto"></video>
       </div>
       <div id="bg-layer-b" class="bg-cinematic-layer">
         <div class="bg-ambient-fill"></div>
         <img class="bg-main-image" alt="" decoding="async" />
-        <video class="bg-main-video" muted playsinline preload="auto"></video>
       </div>
       <div id="bg-dim-overlay"></div>
     `;
@@ -105,10 +101,6 @@ class BackgroundEngine {
     return arr;
   }
 
-  isVideoUrl(url) {
-    return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url || '');
-  }
-
   setMode(mode, options = {}) {
     const targetMode = mode === 'mode2' && Object.keys(this.mode2Categories).length > 0 ? 'mode2' : 'mode1';
     this.currentMode = targetMode;
@@ -145,7 +137,7 @@ class BackgroundEngine {
     this.currentCategory = categoryName;
     localStorage.setItem(`sancktum_bg_cat_${this.currentMode}`, categoryName);
     this.currentImages = this.shuffleArray(this.categories[categoryName]);
-    this.currentIndex = 0;
+    this.currentIndex = -1;
 
     const select = document.getElementById('bg-category-select');
     if (select && select.value !== categoryName) {
@@ -166,18 +158,29 @@ class BackgroundEngine {
     this.clearSlideTimer();
     if (this.isPaused) return;
     this.slideTimeout = setTimeout(() => {
-      this.showNextImage();
+      this.nextSlide();
     }, delayMs);
   }
 
   updatePauseUI() {
     const btn = document.getElementById('bg-pause-toggle-btn');
     const status = document.getElementById('bg-pause-status');
+    const pill = document.getElementById('bg-slide-controls');
+    const ctrlPause = document.getElementById('bg-ctrl-pause');
+
     if (btn) {
       btn.textContent = this.isPaused ? 'Retomar Slides' : 'Pausar Slides';
     }
     if (status) {
       status.textContent = this.isPaused ? 'Pausado' : 'Reproduzindo';
+    }
+    if (pill) {
+      pill.classList.toggle('is-paused', this.isPaused);
+    }
+    if (ctrlPause) {
+      ctrlPause.setAttribute('aria-pressed', String(this.isPaused));
+      ctrlPause.setAttribute('aria-label', this.isPaused ? 'Retomar Slides' : 'Pausar Slides');
+      ctrlPause.title = this.isPaused ? 'Retomar Slides (Espaço)' : 'Pausar Slides (Espaço)';
     }
   }
 
@@ -185,18 +188,12 @@ class BackgroundEngine {
     this.clearSlideTimer();
     this.isPaused = false;
     this.updatePauseUI();
-    this.showNextImage();
+    this.nextSlide();
   }
 
   pauseSlideshow() {
     this.isPaused = true;
     this.clearSlideTimer();
-    [this.layerA, this.layerB].forEach((layer) => {
-      const vid = layer?.querySelector('.bg-main-video');
-      if (vid && !vid.paused) {
-        vid.pause();
-      }
-    });
     this.updatePauseUI();
   }
 
@@ -204,20 +201,7 @@ class BackgroundEngine {
     if (!this.isPaused && this.slideTimeout) return;
     this.isPaused = false;
     this.updatePauseUI();
-
-    const activeEl = this.activeLayer === 'A' ? this.layerA : this.layerB;
-    const activeVid = activeEl?.querySelector('.bg-main-video.is-active');
-    if (activeVid && activeVid.src) {
-      const elapsedMs = (activeVid.currentTime || 0) * 1000;
-      const vidDurationMs = Number.isFinite(activeVid.duration) && activeVid.duration > 0
-        ? Math.min(activeVid.duration * 1000, this.maxVideoDuration)
-        : this.maxVideoDuration;
-      const remainingMs = Math.max(400, vidDurationMs - elapsedMs);
-      activeVid.play().catch(() => {});
-      this.scheduleNext(remainingMs);
-    } else {
-      this.scheduleNext(this.displayDuration);
-    }
+    this.scheduleNext(this.displayDuration);
   }
 
   togglePause() {
@@ -228,43 +212,56 @@ class BackgroundEngine {
     }
   }
 
-  applyAdaptiveFit(mediaEl, mediaW, mediaH) {
-    if (!mediaEl || !mediaW || !mediaH) return;
-    const mediaRatio = mediaW / mediaH;
-    const viewRatio = window.innerWidth / Math.max(1, window.innerHeight);
-    const mismatch = Math.max(mediaRatio / viewRatio, viewRatio / mediaRatio);
-
-    if (mismatch <= 1.45) {
-      mediaEl.style.objectFit = 'cover';
-      mediaEl.style.objectPosition = mediaRatio < 1 ? 'center 25%' : 'center center';
-    } else {
-      mediaEl.style.objectFit = 'contain';
-      mediaEl.style.objectPosition = 'center center';
-    }
-  }
-
-  resetVideoElement(videoEl) {
-    if (!videoEl) return;
-    videoEl.onloadedmetadata = null;
-    videoEl.onended = null;
-    videoEl.onerror = null;
-    videoEl.pause();
-    videoEl.classList.remove('is-active');
-    videoEl.removeAttribute('src');
-    videoEl.load();
-  }
-
-  showNextImage() {
+  nextSlide() {
     if (!this.currentImages || !this.currentImages.length) return;
     this.clearSlideTimer();
 
-    if (this.currentIndex >= this.currentImages.length) {
+    if (this.currentIndex + 1 >= this.currentImages.length) {
       this.currentImages = this.shuffleArray(this.currentImages);
       this.currentIndex = 0;
+    } else {
+      this.currentIndex += 1;
     }
 
-    const mediaUrl = this.currentImages[this.currentIndex];
-    this.currentIndex += 1;
+    this.renderSlideAt(this.currentIndex);
+  }
+
+  prevSlide() {
+    if (!this.currentImages || !this.currentImages.length) return;
+    this.clearSlideTimer();
+
+    if (this.currentIndex <= 0) {
+      this.currentIndex = this.currentImages.length - 1;
+    } else {
+      this.currentIndex -= 1;
+    }
+
+    this.renderSlideAt(this.currentIndex);
+  }
+
+  showNextImage() {
+    this.nextSlide();
+  }
+
+  applyAdaptiveFit(imgEl) {
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+    const imgRatio = imgEl.naturalWidth / imgEl.naturalHeight;
+    const viewRatio = window.innerWidth / Math.max(1, window.innerHeight);
+    const mismatch = Math.max(imgRatio / viewRatio, viewRatio / imgRatio);
+
+    if (mismatch <= 1.45) {
+      imgEl.style.objectFit = 'cover';
+      imgEl.style.objectPosition = imgRatio < 1 ? 'center 25%' : 'center center';
+    } else {
+      imgEl.style.objectFit = 'contain';
+      imgEl.style.objectPosition = 'center center';
+    }
+  }
+
+  renderSlideAt(index) {
+    if (!this.currentImages || !this.currentImages.length) return;
+    const imgUrl = this.currentImages[index];
+    if (!imgUrl) return;
 
     const nextLayer = this.activeLayer === 'A' ? this.layerB : this.layerA;
     const prevLayer = this.activeLayer === 'A' ? this.layerA : this.layerB;
@@ -272,99 +269,32 @@ class BackgroundEngine {
 
     const ambient = nextLayer.querySelector('.bg-ambient-fill');
     const imgEl = nextLayer.querySelector('.bg-main-image');
-    const vidEl = nextLayer.querySelector('.bg-main-video');
-    if (!imgEl || !vidEl) return;
+    if (!imgEl) return;
 
-    const crossfadeToNext = () => {
-      nextLayer.style.opacity = '1';
-      prevLayer.style.opacity = '0';
-      this.activeLayer = nextSide;
-
-      if (this.cleanupTimeout) clearTimeout(this.cleanupTimeout);
-      this.cleanupTimeout = setTimeout(() => {
-        this.resetVideoElement(prevLayer.querySelector('.bg-main-video'));
-      }, 1300);
-    };
-
-    if (this.isVideoUrl(mediaUrl)) {
-      imgEl.onload = null;
-      imgEl.classList.add('is-hidden');
-      if (ambient) {
-        ambient.style.backgroundImage = 'none';
-        ambient.style.backgroundColor = '#040406';
-      }
-
-      this.resetVideoElement(vidEl);
-      vidEl.classList.add('is-active');
-      vidEl.style.filter = `blur(${this.blurAmount}px)`;
-      vidEl.muted = true;
-      vidEl.playsInline = true;
-      vidEl.loop = false;
-
-      let started = false;
-      const startVideoPlayback = () => {
-        if (started) return;
-        started = true;
-        this.applyAdaptiveFit(vidEl, vidEl.videoWidth, vidEl.videoHeight);
-        crossfadeToNext();
-
-        if (!this.isPaused) {
-          vidEl.play().catch(() => {
-            this.scheduleNext(1500);
-          });
-          const durSec = vidEl.duration;
-          if (Number.isFinite(durSec) && durSec > 0 && durSec <= 10) {
-            this.scheduleNext((durSec + 0.5) * 1000);
-          } else {
-            this.scheduleNext(this.maxVideoDuration);
-          }
-        }
-      };
-
-      vidEl.onloadedmetadata = startVideoPlayback;
-      vidEl.onended = () => {
-        if (!this.isPaused) {
-          this.showNextImage();
-        }
-      };
-      vidEl.onerror = () => {
-        if (!this.isPaused) {
-          this.scheduleNext(500);
-        }
-      };
-
-      vidEl.src = mediaUrl;
-      vidEl.load();
-      if (vidEl.readyState >= 1) {
-        startVideoPlayback();
-      }
-      return;
-    }
-
-    // Imagem estática
-    this.resetVideoElement(vidEl);
-    imgEl.classList.remove('is-hidden');
     if (ambient) {
-      ambient.style.backgroundColor = 'transparent';
-      ambient.style.backgroundImage = `url('${mediaUrl}')`;
+      ambient.style.backgroundImage = `url('${imgUrl}')`;
     }
     imgEl.style.filter = `blur(${this.blurAmount}px)`;
 
-    const revealImage = () => {
-      this.applyAdaptiveFit(imgEl, imgEl.naturalWidth, imgEl.naturalHeight);
-      crossfadeToNext();
-      this.scheduleNext(this.displayDuration);
-    };
-
-    imgEl.onload = revealImage;
-    imgEl.onerror = () => {
+    const reveal = () => {
+      this.applyAdaptiveFit(imgEl);
+      nextLayer.style.opacity = '1';
+      prevLayer.style.opacity = '0';
+      this.activeLayer = nextSide;
       if (!this.isPaused) {
-        this.scheduleNext(500);
+        this.scheduleNext(this.displayDuration);
       }
     };
-    imgEl.src = mediaUrl;
+
+    imgEl.onload = reveal;
+    imgEl.onerror = () => {
+      if (!this.isPaused) {
+        this.scheduleNext(400);
+      }
+    };
+    imgEl.src = imgUrl;
     if (imgEl.complete && imgEl.naturalWidth > 0) {
-      revealImage();
+      reveal();
     }
   }
 
@@ -377,9 +307,7 @@ class BackgroundEngine {
     this.blurAmount = parseFloat(val);
     [this.layerA, this.layerB].forEach((layer) => {
       const img = layer?.querySelector('.bg-main-image');
-      const vid = layer?.querySelector('.bg-main-video');
       if (img) img.style.filter = `blur(${this.blurAmount}px)`;
-      if (vid) vid.style.filter = `blur(${this.blurAmount}px)`;
     });
   }
 
@@ -409,14 +337,47 @@ class BackgroundEngine {
     window.addEventListener('resize', () => {
       [this.layerA, this.layerB].forEach((layer) => {
         const img = layer?.querySelector('.bg-main-image');
-        const vid = layer?.querySelector('.bg-main-video');
-        if (img && !img.classList.contains('is-hidden')) {
-          this.applyAdaptiveFit(img, img.naturalWidth, img.naturalHeight);
-        }
-        if (vid && vid.classList.contains('is-active')) {
-          this.applyAdaptiveFit(vid, vid.videoWidth, vid.videoHeight);
-        }
+        if (img) this.applyAdaptiveFit(img);
       });
+    });
+
+    const prevBtn = document.getElementById('bg-ctrl-prev');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => this.prevSlide());
+    }
+
+    const pauseCtrlBtn = document.getElementById('bg-ctrl-pause');
+    if (pauseCtrlBtn) {
+      pauseCtrlBtn.addEventListener('click', () => this.togglePause());
+    }
+
+    const nextBtn = document.getElementById('bg-ctrl-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => this.nextSlide());
+    }
+
+    const pauseModalBtn = document.getElementById('bg-pause-toggle-btn');
+    if (pauseModalBtn) {
+      pauseModalBtn.addEventListener('click', () => this.togglePause());
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('is-energizing')) return;
+      const modalActive = document.querySelector('.glass-modal-backdrop.active');
+      if (modalActive) return;
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'select' || tag === 'textarea' || tag === 'button') return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        this.nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        this.prevSlide();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        this.togglePause();
+      }
     });
 
     const modeSelect = document.getElementById('bg-mode-select');
@@ -433,33 +394,11 @@ class BackgroundEngine {
       });
     }
 
-    const pauseBtn = document.getElementById('bg-pause-toggle-btn');
-    if (pauseBtn) {
-      pauseBtn.addEventListener('click', () => {
-        this.togglePause();
-      });
-    }
-
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         this.clearSlideTimer();
-        [this.layerA, this.layerB].forEach((layer) => {
-          const vid = layer?.querySelector('.bg-main-video.is-active');
-          if (vid && !vid.paused) vid.pause();
-        });
       } else if (!this.isPaused && this.currentImages && this.currentImages.length > 0) {
-        const activeEl = this.activeLayer === 'A' ? this.layerA : this.layerB;
-        const activeVid = activeEl?.querySelector('.bg-main-video.is-active');
-        if (activeVid && activeVid.src) {
-          activeVid.play().catch(() => {});
-          const elapsedMs = (activeVid.currentTime || 0) * 1000;
-          const vidDurationMs = Number.isFinite(activeVid.duration) && activeVid.duration > 0
-            ? Math.min(activeVid.duration * 1000, this.maxVideoDuration)
-            : this.maxVideoDuration;
-          this.scheduleNext(Math.max(400, vidDurationMs - elapsedMs));
-        } else {
-          this.scheduleNext(this.displayDuration);
-        }
+        this.scheduleNext(this.displayDuration);
       }
     });
 

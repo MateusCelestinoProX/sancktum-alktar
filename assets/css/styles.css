@@ -224,7 +224,8 @@ html, body {
 }
 
 /* Quando energizando: o background geral do sistema FICA 100% OCULTO */
-body.is-energizing #cinematic-bg-container {
+body.is-energizing #cinematic-bg-container,
+body.is-energizing .bg-slide-controls {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -433,6 +434,85 @@ body.is-energizing #cinematic-bg-container {
   width: 1px;
   height: 22px;
   background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   CONTROLES DISCRETOS DE BACKGROUND (PREV / PAUSE / NEXT)
+   ========================================================================== */
+
+.bg-slide-controls {
+  position: fixed !important;
+  bottom: max(5.9rem, calc(env(safe-area-inset-bottom, 0px) + 5.6rem)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 950 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.2rem !important;
+  padding: 0.25rem 0.4rem !important;
+  background: rgba(12, 12, 18, 0.36);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0.42;
+  pointer-events: auto !important;
+  transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.bg-slide-controls:hover,
+.bg-slide-controls.is-paused {
+  opacity: 0.95;
+  background: rgba(18, 18, 26, 0.58);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.bg-ctrl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--text-silver);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.bg-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-pure);
+}
+
+.bg-ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.bg-ctrl-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bg-ctrl-pause .icon-play {
+  display: none;
+}
+
+.bg-slide-controls.is-paused .bg-ctrl-pause .icon-pause {
+  display: none;
+}
+
+.bg-slide-controls.is-paused .bg-ctrl-pause .icon-play {
+  display: block;
+}
+
+.bg-slide-controls.is-paused .bg-ctrl-pause {
+  color: var(--text-pure);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 /* ==========================================================================
@@ -1063,6 +1143,10 @@ html, body {
     height: 18px !important;
   }
 
+  .bg-slide-controls {
+    bottom: max(5.6rem, calc(env(safe-area-inset-bottom, 0px) + 4.9rem)) !important;
+  }
+
   /* Halo Central & Sigilo em Proporção Áurea Harmônica */
   .sigils-overlay-layer {
     width: min(78vw, 48vh, 360px) !important;
@@ -1140,6 +1224,16 @@ html, body {
 
   .dock-divider {
     height: 16px !important;
+  }
+
+  .bg-slide-controls {
+    bottom: max(3.5rem, calc(env(safe-area-inset-bottom, 0px) + 3.3rem)) !important;
+    padding: 0.18rem 0.32rem !important;
+  }
+
+  .bg-ctrl-btn {
+    width: 26px !important;
+    height: 26px !important;
   }
 
   /* Halo Central em Landscape: Perfeita Centralização e Proporção */
