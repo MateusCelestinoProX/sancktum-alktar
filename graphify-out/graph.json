@@ -40,7 +40,7 @@
       "file_type": "code",
       "norm_label": "mainactivity",
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L10"
+      "source_location": "L13"
     },
     {
       "id": "assets_js_background_engine_backgroundengine",
@@ -664,52 +664,58 @@
       "metadata": {
         "unresolved_calls": [
           {
+            "callee": "setDecorFitsSystemWindows",
+            "receiver_type": "WindowCompat",
+            "lang": "java",
+            "line": "L18"
+          },
+          {
             "callee": "setBackgroundColor",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L17"
+            "line": "L27"
           },
           {
             "callee": "setOverScrollMode",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L18"
+            "line": "L28"
           },
           {
             "callee": "getSettings",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L20"
+            "line": "L30"
           },
           {
             "callee": "setDomStorageEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L21"
+            "line": "L31"
           },
           {
             "callee": "setDatabaseEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L22"
+            "line": "L32"
           },
           {
             "callee": "setMediaPlaybackRequiresUserGesture",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L23"
+            "line": "L33"
           },
           {
             "callee": "setCacheMode",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L24"
+            "line": "L34"
           }
         ]
       },
       "norm_label": ".oncreate()",
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L11"
+      "source_location": "L14"
     },
     {
       "id": "assets_js_vendor_gsap_min_a",
@@ -9896,7 +9902,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -25729,18 +25735,6 @@
     },
     {
       "source": "android_app_src_main_java_com_mcpos_sancktumalktar_mainactivity",
-      "target": "android_os_bundle",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L4",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_java_com_mcpos_sancktumalktar_mainactivity",
       "target": "com_getcapacitor_bridgeactivity",
       "relation": "imports",
       "_origin": "ast",
@@ -25748,7 +25742,19 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L8",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_java_com_mcpos_sancktumalktar_mainactivity",
+      "target": "android_os_bundle",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -25844,7 +25850,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -25866,7 +25872,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -33643,7 +33649,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -33665,7 +33671,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -35706,5 +35712,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "81808738042dd1455e7472f66c02468e91046103"
+  "built_at_commit": "8637241c8d473c30e892c153ab6d6e870216192d"
 }

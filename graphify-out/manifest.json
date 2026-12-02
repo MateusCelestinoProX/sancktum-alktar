@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796235994.8136928,
-    "seen": 1796236329.447927,
-    "ast_hash": "36c3e56424c23215f51cd689dfbfd2f9",
+    "mtime": 1796236915.458615,
+    "seen": 1796237101.529078,
+    "ast_hash": "af980358b228b451e29ba046e5a1117a",
     "semantic_hash": ""
   },
   "assets/images/sigils/sancktum_alktar_original.png": {
@@ -468,8 +468,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796236616.0952597,
-    "seen": 1796236869.308547,
+    "mtime": 1796236969.2562873,
+    "seen": 1796237101.529004,
     "ast_hash": "1be4d5126c15aeb8e9b206576f8fcf54",
     "semantic_hash": ""
   },
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "android/app/src/main/java/com/mcpos/sancktumalktar/MainActivity.java": {
-    "mtime": 1793751332.6324975,
-    "seen": 1793751734.013071,
-    "ast_hash": "295e2e0a92aab01cf9f12dd6b88d401c",
+    "mtime": 1796236917.5676303,
+    "seen": 1796237101.529014,
+    "ast_hash": "8a105425c844c4f9e668493cd8dbc7d7",
     "semantic_hash": ""
   },
   "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
@@ -498,8 +498,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796236616.0921507,
-    "seen": 1796236869.3085718,
+    "mtime": 1796236969.255408,
+    "seen": 1796237101.529026,
     "ast_hash": "439c1e5c5291c7f02fcf499427a73458",
     "semantic_hash": ""
   },

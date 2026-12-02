@@ -296,6 +296,15 @@
       if (isFs && typeof window.closeAllAltarModals === 'function') {
         window.closeAllAltarModals();
       }
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar) {
+        const { StatusBar } = window.Capacitor.Plugins;
+        if (isFs) {
+          StatusBar.hide().catch(() => {});
+        } else {
+          StatusBar.show().catch(() => {});
+          StatusBar.setOverlaysWebView({ overlay: true }).catch(() => {});
+        }
+      }
     };
 
     document.addEventListener('fullscreenchange', () => window.updateFullscreenUI());
