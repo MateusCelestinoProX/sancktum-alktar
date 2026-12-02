@@ -74,31 +74,31 @@
       <div class="sancktum-sigil-halo">
         <img class="central-sacred-sigil" id="altar-main-sigil" src="assets/images/sigils/sancktum_alktar_sigil.png" alt="Sancktum Alktar" title="Sancktum Alktar">
       </div>
+
+      <!-- Pequeno Bubble Controlador Discreto Abaixo do Sigilo -->
+      <div class="bg-slide-controls" id="bg-slide-controls" role="group" aria-label="Controles de Background">
+        <button type="button" class="bg-ctrl-btn" id="bg-ctrl-prev" title="Background Anterior (←)" aria-label="Background Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="bg-ctrl-btn bg-ctrl-pause" id="bg-ctrl-pause" title="Pausar / Retomar Slides (Espaço)" aria-label="Pausar Slides" aria-pressed="false">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="9" y1="6" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="18"></line>
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="8 6 19 12 8 18 8 6"></polygon>
+          </svg>
+        </button>
+        <button type="button" class="bg-ctrl-btn" id="bg-ctrl-next" title="Próximo Background (→)" aria-label="Próximo Background">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
   </main>
-
-  <!-- Controles Discretos de Background (Retroceder / Pausar / Avançar) -->
-  <div class="bg-slide-controls" id="bg-slide-controls" role="group" aria-label="Controles de Background">
-    <button type="button" class="bg-ctrl-btn" id="bg-ctrl-prev" title="Background Anterior (←)" aria-label="Background Anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <button type="button" class="bg-ctrl-btn bg-ctrl-pause" id="bg-ctrl-pause" title="Pausar / Retomar Slides" aria-label="Pausar Slides" aria-pressed="false">
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="9" y1="6" x2="9" y2="18"></line>
-        <line x1="15" y1="6" x2="15" y2="18"></line>
-      </svg>
-      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="8 6 19 12 8 18 8 6"></polygon>
-      </svg>
-    </button>
-    <button type="button" class="bg-ctrl-btn" id="bg-ctrl-next" title="Próximo Background (→)" aria-label="Próximo Background">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-  </div>
 
   <!-- ===================================================================
        DOCK FLUTUANTE EM VIDRO LÍQUIDO (ESTRITAMENTE 2 BOTÕES)

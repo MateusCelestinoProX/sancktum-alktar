@@ -441,36 +441,36 @@ body.is-energizing .bg-slide-controls {
    ========================================================================== */
 
 .bg-slide-controls {
-  position: fixed !important;
-  bottom: max(5.9rem, calc(env(safe-area-inset-bottom, 0px) + 5.6rem)) !important;
+  position: absolute !important;
+  top: calc(100% + 14px) !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  z-index: 950 !important;
+  z-index: 20 !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 0.2rem !important;
-  padding: 0.25rem 0.4rem !important;
-  background: rgba(12, 12, 18, 0.36);
+  gap: 0.18rem !important;
+  padding: 0.22rem 0.34rem !important;
+  background: rgba(12, 12, 18, 0.42);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  opacity: 0.42;
+  opacity: 0.65;
   pointer-events: auto !important;
   transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease;
 }
 
 .bg-slide-controls:hover,
 .bg-slide-controls.is-paused {
-  opacity: 0.95;
-  background: rgba(18, 18, 26, 0.58);
-  border-color: rgba(255, 255, 255, 0.22);
+  opacity: 1;
+  background: rgba(18, 18, 26, 0.65);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .bg-ctrl-btn {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   border: none;
   background: transparent;
@@ -1144,7 +1144,7 @@ html, body {
   }
 
   .bg-slide-controls {
-    bottom: max(5.6rem, calc(env(safe-area-inset-bottom, 0px) + 4.9rem)) !important;
+    top: calc(100% + 12px) !important;
   }
 
   /* Halo Central & Sigilo em Proporção Áurea Harmônica */
@@ -1227,13 +1227,13 @@ html, body {
   }
 
   .bg-slide-controls {
-    bottom: max(3.5rem, calc(env(safe-area-inset-bottom, 0px) + 3.3rem)) !important;
-    padding: 0.18rem 0.32rem !important;
+    top: calc(100% + 8px) !important;
+    padding: 0.16rem 0.28rem !important;
   }
 
   .bg-ctrl-btn {
-    width: 26px !important;
-    height: 26px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
 
   /* Halo Central em Landscape: Perfeita Centralização e Proporção */
