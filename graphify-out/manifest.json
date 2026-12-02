@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "assets/js/background_engine.js": {
-    "mtime": 1796234621.2191515,
-    "seen": 1796234737.264483,
-    "ast_hash": "e664c41ecd01b71bc43412c262bdb4a8",
+    "mtime": 1796235997.1074722,
+    "seen": 1796236329.4478889,
+    "ast_hash": "a7d109617b9008111046abb4f0fd857f",
     "semantic_hash": ""
   },
   "assets/js/hypnotic_canvas.js": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796234619.728264,
-    "seen": 1796234737.264519,
-    "ast_hash": "370753d00e29d08915046585806ea156",
+    "mtime": 1796235994.8136928,
+    "seen": 1796236329.447927,
+    "ast_hash": "36c3e56424c23215f51cd689dfbfd2f9",
     "semantic_hash": ""
   },
   "assets/images/sigils/sancktum_alktar_original.png": {
@@ -468,8 +468,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796234660.250335,
-    "seen": 1796234737.26443,
+    "mtime": 1796236071.5282457,
+    "seen": 1796236329.4401972,
     "ast_hash": "1be4d5126c15aeb8e9b206576f8fcf54",
     "semantic_hash": ""
   },
@@ -498,8 +498,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796234660.2482643,
-    "seen": 1796234737.264457,
+    "mtime": 1796236071.5266538,
+    "seen": 1796236329.447857,
     "ast_hash": "439c1e5c5291c7f02fcf499427a73458",
     "semantic_hash": ""
   },

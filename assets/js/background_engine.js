@@ -77,7 +77,7 @@ class BackgroundEngine {
 
   async loadBackgroundsData() {
     try {
-      const response = await fetch('assets/data/backgrounds.json?v=3.0');
+      const response = await fetch('assets/data/backgrounds.json?v=3.1');
       const data = await response.json();
       this.mode1Categories = data.categories || {};
       this.mode2Categories = data.imagekitGalleries || {};

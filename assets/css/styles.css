@@ -495,11 +495,11 @@ body.is-energizing .bg-slide-controls {
    ========================================================================== */
 
 .bg-slide-controls {
-  position: absolute !important;
-  top: calc(100% + 16px) !important;
+  position: fixed !important;
+  top: calc(50% + min(82vw, 64vh, 520px) / 2 + 16px) !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  z-index: 20 !important;
+  z-index: 950 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.32rem !important;
@@ -968,17 +968,14 @@ body.is-fullscreen .glass-modal-backdrop,
 body.is-fullscreen #btn-fullscreen-top,
 :fullscreen #btn-fullscreen-top,
 :-webkit-full-screen #btn-fullscreen-top {
-  opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  background: rgba(8, 8, 14, 0.45) !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
 }
 
 body.is-fullscreen #btn-fullscreen-top:hover,
 :fullscreen #btn-fullscreen-top:hover,
 :-webkit-full-screen #btn-fullscreen-top:hover {
+  opacity: 1 !important;
   background: rgba(18, 18, 28, 0.75) !important;
   border-color: rgba(255, 255, 255, 0.4) !important;
 }
@@ -1201,7 +1198,7 @@ html, body {
   }
 
   .bg-slide-controls {
-    top: calc(100% + 12px) !important;
+    top: calc(50% + min(88vw, 56vh, 430px) / 2 + 12px) !important;
   }
 
   /* Halo Central & Sigilo Ampliado no Mobile Portrait */
@@ -1352,7 +1349,7 @@ html, body {
   }
 
   .bg-slide-controls {
-    top: calc(100% + 10px) !important;
+    top: calc(50% + min(60vh, 36vw, 270px) / 2 + 8px) !important;
     padding: 0.22rem 0.38rem !important;
   }
 
@@ -1363,8 +1360,8 @@ html, body {
 
   /* Halo Central em Landscape: Ampliado e Centralizado */
   .sigils-overlay-layer {
-    width: min(68vh, 40vw, 310px) !important;
-    height: min(68vh, 40vw, 310px) !important;
+    width: min(60vh, 36vw, 270px) !important;
+    height: min(60vh, 36vw, 270px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
