@@ -1,14 +1,14 @@
 {
   "assets/data/backgrounds.json": {
-    "mtime": 1793724556.311037,
-    "seen": 1793724933.703203,
-    "ast_hash": "9b72fc2a2d60ffa8620a5cc435b34fc2",
+    "mtime": 1796169751.1070938,
+    "seen": 1796169807.921569,
+    "ast_hash": "5154ead35fcb92c5ff6050a87535d67f",
     "semantic_hash": ""
   },
   "assets/js/background_engine.js": {
-    "mtime": 1794012378.0150523,
-    "seen": 1794012408.9075048,
-    "ast_hash": "c779198ff9380e08597069e9473a252b",
+    "mtime": 1796169779.985497,
+    "seen": 1796169807.9215722,
+    "ast_hash": "6a5907b69707a4b8505839214901ef08",
     "semantic_hash": ""
   },
   "assets/js/hypnotic_canvas.js": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1794014058.763596,
-    "seen": 1794014339.605862,
-    "ast_hash": "2ee852b7fc39ef1fa7f8935f13b96c89",
+    "mtime": 1796169777.1310625,
+    "seen": 1796169807.92158,
+    "ast_hash": "4f81c6d7d2f37d5227a2994539ebdda6",
     "semantic_hash": ""
   },
   "assets/images/sigils/sancktum_alktar_original.png": {

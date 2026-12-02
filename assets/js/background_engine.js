@@ -197,10 +197,7 @@ class BackgroundEngine {
       celestial: 'Celestial',
       horror: 'Abissal',
       satanic: 'Arcano',
-      'discord-wallpapers': 'Discord Wallpapers (ImageKit)',
-      'soberana-images': 'Soberana Images (ImageKit)',
-      'social-matrix': 'Social Matrix (ImageKit)',
-      'imagekit-all': 'Todas as Galerias ImageKit'
+      'discord-wallpapers': 'Discord Wallpapers (Dreamboard)'
     };
 
     select.innerHTML = '';
