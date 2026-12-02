@@ -197,7 +197,25 @@ class BackgroundEngine {
       celestial: 'Celestial',
       horror: 'Abissal',
       satanic: 'Arcano',
-      'discord-wallpapers': 'Discord Wallpapers (Dreamboard)'
+      audio: 'Áudio (Dreamboard)',
+      blades: 'Blades (Dreamboard)',
+      energy: 'Energy (Dreamboard)',
+      'fiat-uno': 'Fiat Uno (Dreamboard)',
+      fit: 'Fit (Dreamboard)',
+      'hair-cut': 'Hair Cut (Dreamboard)',
+      model: 'Model (Dreamboard)',
+      'model-ii': 'Model II (Dreamboard)',
+      'model-iii': 'Model III (Dreamboard)',
+      'monitor-portatil': 'Monitor Portátil (Dreamboard)',
+      motinha: 'Motinha (Dreamboard)',
+      mystic: 'Mystic (Dreamboard)',
+      'pc-grow': 'PC Grow (Dreamboard)',
+      'photo-videos': 'Photo & Videos (Dreamboard)',
+      'sex-toys': 'Sex Toys (Dreamboard)',
+      smartwatch: 'Smartwatch (Dreamboard)',
+      tattoo: 'Tattoo (Dreamboard)',
+      'various-models': 'Various Models (Dreamboard)',
+      whey: 'Whey (Dreamboard)'
     };
 
     select.innerHTML = '';

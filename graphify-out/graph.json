@@ -769,7 +769,7 @@
       "file_type": "code",
       "norm_label": ".initevents()",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L213"
+      "source_location": "L231"
     },
     {
       "id": "assets_js_background_engine_backgroundengine_loadbackgroundsdata",
@@ -10004,7 +10004,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L217",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -10016,7 +10016,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L224",
+      "source_location": "L242",
       "weight": 1.0
     },
     {
@@ -10028,7 +10028,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L235",
+      "source_location": "L253",
       "weight": 1.0
     },
     {
@@ -10040,7 +10040,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L245",
+      "source_location": "L263",
       "weight": 1.0
     },
     {
@@ -10052,7 +10052,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L255",
+      "source_location": "L273",
       "weight": 1.0
     },
     {
@@ -33512,7 +33512,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/background_engine.js",
-      "source_location": "L213",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -35223,5 +35223,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "e289d78a163ca95d61dcd4a650fc3b9034070875"
+  "built_at_commit": "b63ba3241d17c545e99e0f741e97c18eb1d7b5c8"
 }
