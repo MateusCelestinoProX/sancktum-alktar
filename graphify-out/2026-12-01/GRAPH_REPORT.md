@@ -1,7 +1,7 @@
 # Graph Report - sancktum-alktar  (2026-12-01)
 
 ## Corpus Check
-- 23 files · ~799,059 words
+- 23 files · ~799,484 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e289d78a`
+- Built from commit: `b63ba324`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

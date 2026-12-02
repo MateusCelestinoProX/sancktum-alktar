@@ -49,8 +49,14 @@ class BackgroundEngine {
     `;
 
     this.container.innerHTML = `
-      <div id="bg-layer-a" class="bg-cinematic-layer"></div>
-      <div id="bg-layer-b" class="bg-cinematic-layer"></div>
+      <div id="bg-layer-a" class="bg-cinematic-layer">
+        <div class="bg-ambient-fill"></div>
+        <img class="bg-main-image" alt="" decoding="async" />
+      </div>
+      <div id="bg-layer-b" class="bg-cinematic-layer">
+        <div class="bg-ambient-fill"></div>
+        <img class="bg-main-image" alt="" decoding="async" />
+      </div>
       <div id="bg-dim-overlay"></div>
     `;
 
@@ -156,24 +162,51 @@ class BackgroundEngine {
     }
   }
 
+  applyAdaptiveFit(imgEl) {
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+    const imgRatio = imgEl.naturalWidth / imgEl.naturalHeight;
+    const viewRatio = window.innerWidth / Math.max(1, window.innerHeight);
+    const mismatch = Math.max(imgRatio / viewRatio, viewRatio / imgRatio);
+
+    if (mismatch <= 1.45) {
+      imgEl.style.objectFit = 'cover';
+      imgEl.style.objectPosition = imgRatio < 1 ? 'center 25%' : 'center center';
+    } else {
+      imgEl.style.objectFit = 'contain';
+      imgEl.style.objectPosition = 'center center';
+    }
+  }
+
   showNextImage() {
     if (!this.currentImages || !this.currentImages.length) return;
 
     const imgUrl = this.currentImages[this.currentIndex];
     this.currentIndex = (this.currentIndex + 1) % this.currentImages.length;
 
-    if (this.activeLayer === 'A') {
-      this.layerB.style.backgroundImage = `url('${imgUrl}')`;
-      this.layerB.style.filter = `blur(${this.blurAmount}px)`;
-      this.layerB.style.opacity = '1';
-      this.layerA.style.opacity = '0';
-      this.activeLayer = 'B';
-    } else {
-      this.layerA.style.backgroundImage = `url('${imgUrl}')`;
-      this.layerA.style.filter = `blur(${this.blurAmount}px)`;
-      this.layerA.style.opacity = '1';
-      this.layerB.style.opacity = '0';
-      this.activeLayer = 'A';
+    const nextLayer = this.activeLayer === 'A' ? this.layerB : this.layerA;
+    const prevLayer = this.activeLayer === 'A' ? this.layerA : this.layerB;
+    const nextSide = this.activeLayer === 'A' ? 'B' : 'A';
+
+    const ambient = nextLayer.querySelector('.bg-ambient-fill');
+    const imgEl = nextLayer.querySelector('.bg-main-image');
+    if (!imgEl) return;
+
+    if (ambient) {
+      ambient.style.backgroundImage = `url('${imgUrl}')`;
+    }
+    imgEl.style.filter = `blur(${this.blurAmount}px)`;
+
+    const reveal = () => {
+      this.applyAdaptiveFit(imgEl);
+      nextLayer.style.opacity = '1';
+      prevLayer.style.opacity = '0';
+      this.activeLayer = nextSide;
+    };
+
+    imgEl.onload = reveal;
+    imgEl.src = imgUrl;
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      reveal();
     }
   }
 
@@ -184,8 +217,10 @@ class BackgroundEngine {
 
   setBlurAmount(val) {
     this.blurAmount = parseFloat(val);
-    if (this.layerA) this.layerA.style.filter = `blur(${this.blurAmount}px)`;
-    if (this.layerB) this.layerB.style.filter = `blur(${this.blurAmount}px)`;
+    const imgA = this.layerA?.querySelector('.bg-main-image');
+    const imgB = this.layerB?.querySelector('.bg-main-image');
+    if (imgA) imgA.style.filter = `blur(${this.blurAmount}px)`;
+    if (imgB) imgB.style.filter = `blur(${this.blurAmount}px)`;
   }
 
   populateCategoryOptions(catNames) {
@@ -229,6 +264,11 @@ class BackgroundEngine {
   }
 
   initEvents() {
+    window.addEventListener('resize', () => {
+      this.applyAdaptiveFit(this.layerA?.querySelector('.bg-main-image'));
+      this.applyAdaptiveFit(this.layerB?.querySelector('.bg-main-image'));
+    });
+
     const modeSelect = document.getElementById('bg-mode-select');
     if (modeSelect) {
       modeSelect.addEventListener('change', (e) => {
