@@ -170,32 +170,84 @@ html, body {
   z-index: 1000 !important;
   display: inline-flex !important;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 1.15rem;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1rem;
+  background: rgba(10, 10, 14, 0.28);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   border-radius: 9999px;
   color: var(--text-silver);
   font-family: var(--font-sacred);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
   outline: none;
+  opacity: 0.52;
   pointer-events: auto !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-fullscreen-btn:hover {
-  background: var(--glass-bg-hover);
-  border-color: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
   color: var(--text-pure);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
+}
+
+/* Botão de Sair da Tela Cheia: Discreto, Pequeno, Minimalista, Suavemente Piscante/Alternante */
+body.is-fullscreen .glass-fullscreen-btn {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(8, 8, 12, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  animation: fullscreenExitWhisper 3.6s ease-in-out infinite !important;
+}
+
+body.is-fullscreen .glass-fullscreen-btn #fullscreen-btn-text {
+  display: none !important;
+}
+
+body.is-fullscreen .glass-fullscreen-btn .fullscreen-icon-enter {
+  display: none !important;
+}
+
+body.is-fullscreen .glass-fullscreen-btn .fullscreen-icon-exit {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+body.is-fullscreen .glass-fullscreen-btn:hover {
+  animation-play-state: paused !important;
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.06) !important;
+}
+
+@keyframes fullscreenExitWhisper {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.94);
+    border-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.04);
+  }
+  50% {
+    opacity: 0.80;
+    transform: scale(1.04);
+    border-color: rgba(255, 255, 255, 0.36);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.26);
+  }
 }
 
 .glass-fullscreen-btn svg {
@@ -380,21 +432,23 @@ body.is-energizing .bg-slide-controls {
   z-index: 1000 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 0.85rem !important;
-  padding: 0.55rem 0.95rem !important;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  gap: 0.65rem !important;
+  padding: 0.42rem 0.75rem !important;
+  background: rgba(10, 10, 14, 0.30);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
   border-radius: 9999px;
+  opacity: 0.56;
   pointer-events: auto !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .altar-dock:hover {
-  background: var(--glass-bg-hover);
-  border-color: rgba(255, 255, 255, 0.26);
+  opacity: 1;
+  background: rgba(14, 14, 20, 0.52);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* Botões do Dock */
@@ -772,29 +826,32 @@ body.is-energizing .bg-slide-controls {
   z-index: 1000 !important;
   display: inline-flex !important;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.6rem 1.15rem;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 0.55rem;
+  padding: 0.52rem 1rem;
+  background: rgba(10, 10, 14, 0.28);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
   color: var(--text-silver);
   font-family: var(--font-sacred);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: 0.52;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
   user-select: none;
 }
 
-.glass-sound-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+.glass-sound-btn:hover,
+.glass-sound-btn.is-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 255, 255, 0.12);
 }
 
 .glass-sound-btn.is-active {
@@ -1147,30 +1204,98 @@ html, body {
     top: calc(100% + 12px) !important;
   }
 
-  /* Halo Central & Sigilo em Proporção Áurea Harmônica */
+  /* Halo Central & Sigilo Ampliado no Mobile Portrait */
   .sigils-overlay-layer {
-    width: min(78vw, 48vh, 360px) !important;
-    height: min(78vw, 48vh, 360px) !important;
+    width: min(88vw, 56vh, 430px) !important;
+    height: min(88vw, 56vh, 430px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
   .sancktum-sigil-halo {
-    padding: 1.2rem !important;
+    padding: 1rem !important;
   }
 
   .central-sacred-sigil {
-    width: 78% !important;
-    height: 84% !important;
-    max-width: 78% !important;
-    max-height: 84% !important;
+    width: 82% !important;
+    height: 88% !important;
+    max-width: 82% !important;
+    max-height: 88% !important;
   }
 
   /* Modais em Portrait */
   .glass-modal-card {
     width: min(92vw, 420px) !important;
-    padding: 1.5rem !important;
-    gap: 1.2rem !important;
+    padding: 1.4rem !important;
+    gap: 1.1rem !important;
     border-radius: 20px !important;
+  }
+
+  /* Tela de Energizador Mobile: Design Super Minimalista */
+  #modal-energizer .glass-modal-card {
+    width: min(90vw, 390px) !important;
+    max-height: 86dvh !important;
+    overflow-y: auto !important;
+    padding: 1.15rem 1.25rem !important;
+    gap: 0.85rem !important;
+    border-radius: 22px !important;
+    background: rgba(8, 8, 12, 0.72) !important;
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  #modal-energizer .modal-header {
+    padding-bottom: 0.65rem !important;
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  #modal-energizer .modal-title {
+    font-size: 0.86rem !important;
+    letter-spacing: 0.22em !important;
+    font-weight: 600 !important;
+  }
+
+  #modal-energizer .setting-group {
+    gap: 0.45rem !important;
+  }
+
+  #modal-energizer .setting-title {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.14em !important;
+    opacity: 0.72 !important;
+  }
+
+  #modal-energizer #toggle-charge-btn {
+    min-height: 44px !important;
+    border-radius: 14px !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.18em !important;
+  }
+
+  #modal-energizer .sigil-upload-box {
+    padding: 0.85rem !important;
+    border-radius: 14px !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+
+  #modal-energizer .upload-hint-title {
+    font-size: 0.76rem !important;
+  }
+
+  #modal-energizer .upload-hint-sub {
+    font-size: 0.68rem !important;
+    opacity: 0.62 !important;
+  }
+
+  #modal-energizer .sigil-color-palette {
+    gap: 0.42rem !important;
+  }
+
+  #modal-energizer .modal-footer {
+    padding-top: 0.7rem !important;
+    border-top-color: rgba(255, 255, 255, 0.06) !important;
   }
 
   .hero-title {
@@ -1236,22 +1361,22 @@ html, body {
     height: 28px !important;
   }
 
-  /* Halo Central em Landscape: Perfeita Centralização e Proporção */
+  /* Halo Central em Landscape: Ampliado e Centralizado */
   .sigils-overlay-layer {
-    width: min(58vh, 34vw, 260px) !important;
-    height: min(58vh, 34vw, 260px) !important;
+    width: min(68vh, 40vw, 310px) !important;
+    height: min(68vh, 40vw, 310px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
   .sancktum-sigil-halo {
-    padding: 0.85rem !important;
+    padding: 0.75rem !important;
   }
 
   .central-sacred-sigil {
-    width: 76% !important;
-    height: 82% !important;
-    max-width: 76% !important;
-    max-height: 82% !important;
+    width: 80% !important;
+    height: 86% !important;
+    max-width: 80% !important;
+    max-height: 86% !important;
   }
 
   /* Modais Compactos em Landscape */

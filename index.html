@@ -279,20 +279,27 @@
       }
     };
 
-    window.updateFullscreenUI = function() {
-      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('is-fullscreen'));
+    window.updateFullscreenUI = function(forcedState) {
+      const isFs = typeof forcedState === 'boolean'
+        ? forcedState
+        : !!(document.fullscreenElement || document.webkitFullscreenElement);
       document.body.classList.toggle('is-fullscreen', isFs);
+      const fsBtn = document.getElementById('btn-fullscreen-top');
+      if (fsBtn) {
+        fsBtn.title = isFs ? 'Sair da Tela Cheia' : 'Alternar Tela Cheia';
+        fsBtn.setAttribute('aria-label', isFs ? 'Sair da Tela Cheia' : 'Alternar Tela Cheia');
+      }
       const fsText = document.getElementById('fullscreen-btn-text');
       if (fsText) {
-        fsText.textContent = isFs ? 'Sair da Tela Cheia' : 'Tela Cheia';
+        fsText.textContent = isFs ? 'Sair' : 'Tela Cheia';
       }
       if (isFs && typeof window.closeAllAltarModals === 'function') {
         window.closeAllAltarModals();
       }
     };
 
-    document.addEventListener('fullscreenchange', window.updateFullscreenUI);
-    document.addEventListener('webkitfullscreenchange', window.updateFullscreenUI);
+    document.addEventListener('fullscreenchange', () => window.updateFullscreenUI());
+    document.addEventListener('webkitfullscreenchange', () => window.updateFullscreenUI());
 
     window.toggleAltarFullscreen = function() {
       try {
@@ -300,32 +307,28 @@
         if (!isCurrentlyFs) {
           if (document.documentElement.requestFullscreen) {
             document.documentElement.requestFullscreen().then(() => {
-              window.updateFullscreenUI();
+              window.updateFullscreenUI(true);
             }).catch(() => {
-              document.body.classList.add('is-fullscreen');
-              window.updateFullscreenUI();
+              window.updateFullscreenUI(true);
             });
           } else if (document.documentElement.webkitRequestFullscreen) {
             document.documentElement.webkitRequestFullscreen();
-            window.updateFullscreenUI();
+            window.updateFullscreenUI(true);
           } else {
-            document.body.classList.add('is-fullscreen');
-            window.updateFullscreenUI();
+            window.updateFullscreenUI(true);
           }
         } else {
-          if (document.exitFullscreen) {
+          if (document.fullscreenElement && document.exitFullscreen) {
             document.exitFullscreen().then(() => {
-              window.updateFullscreenUI();
+              window.updateFullscreenUI(false);
             }).catch(() => {
-              document.body.classList.remove('is-fullscreen');
-              window.updateFullscreenUI();
+              window.updateFullscreenUI(false);
             });
-          } else if (document.webkitExitFullscreen) {
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
             document.webkitExitFullscreen();
-            window.updateFullscreenUI();
+            window.updateFullscreenUI(false);
           } else {
-            document.body.classList.remove('is-fullscreen');
-            window.updateFullscreenUI();
+            window.updateFullscreenUI(false);
           }
         }
       } catch (e) {
