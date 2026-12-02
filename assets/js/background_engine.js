@@ -5,7 +5,10 @@
 
 class BackgroundEngine {
   constructor() {
+    this.mode1Categories = {};
+    this.mode2Categories = {};
     this.categories = {};
+    this.currentMode = localStorage.getItem('sancktum_bg_mode') || 'mode1';
     this.currentCategory = '';
     this.currentImages = [];
     this.currentIndex = 0;
@@ -69,24 +72,54 @@ class BackgroundEngine {
     try {
       const response = await fetch('assets/data/backgrounds.json');
       const data = await response.json();
-      this.categories = data.categories || {};
+      this.mode1Categories = data.categories || {};
+      this.mode2Categories = data.imagekitGalleries || {};
 
-      const catNames = Object.keys(this.categories);
-      if (catNames.length === 0) return;
+      if (this.currentMode === 'mode2' && Object.keys(this.mode2Categories).length === 0) {
+        this.currentMode = 'mode1';
+      }
 
-      // Inicia com uma categoria aleatória
-      const randomCat = catNames[Math.floor(Math.random() * catNames.length)];
-      this.setCategory(randomCat);
-      this.populateCategoryOptions(catNames);
+      this.setMode(this.currentMode, { initial: true });
     } catch (e) {
       console.warn('Carregamento de backgrounds:', e);
     }
+  }
+
+  setMode(mode, options = {}) {
+    const targetMode = mode === 'mode2' && Object.keys(this.mode2Categories).length > 0 ? 'mode2' : 'mode1';
+    this.currentMode = targetMode;
+    localStorage.setItem('sancktum_bg_mode', targetMode);
+
+    this.categories = targetMode === 'mode2' ? this.mode2Categories : this.mode1Categories;
+
+    const modeSelect = document.getElementById('bg-mode-select');
+    if (modeSelect && modeSelect.value !== targetMode) {
+      modeSelect.value = targetMode;
+    }
+    const modeVal = document.getElementById('bg-mode-val');
+    if (modeVal) {
+      modeVal.textContent = targetMode === 'mode2' ? 'Mode 2' : 'Mode 1';
+    }
+
+    const catNames = Object.keys(this.categories);
+    if (catNames.length === 0) return;
+
+    const savedCat = localStorage.getItem(`sancktum_bg_cat_${targetMode}`);
+    const chosenCat = savedCat && this.categories[savedCat]?.length
+      ? savedCat
+      : (options.initial && targetMode === 'mode1'
+        ? catNames[Math.floor(Math.random() * catNames.length)]
+        : catNames[0]);
+
+    this.setCategory(chosenCat);
+    this.populateCategoryOptions(catNames);
   }
 
   setCategory(categoryName) {
     if (!this.categories[categoryName] || this.categories[categoryName].length === 0) return;
 
     this.currentCategory = categoryName;
+    localStorage.setItem(`sancktum_bg_cat_${this.currentMode}`, categoryName);
     this.currentImages = this.categories[categoryName];
     this.currentIndex = 0;
 
@@ -163,7 +196,11 @@ class BackgroundEngine {
       caosphere: 'Caosfera',
       celestial: 'Celestial',
       horror: 'Abissal',
-      satanic: 'Arcano'
+      satanic: 'Arcano',
+      'discord-wallpapers': 'Discord Wallpapers (ImageKit)',
+      'soberana-images': 'Soberana Images (ImageKit)',
+      'social-matrix': 'Social Matrix (ImageKit)',
+      'imagekit-all': 'Todas as Galerias ImageKit'
     };
 
     select.innerHTML = '';
@@ -174,13 +211,22 @@ class BackgroundEngine {
       if (cat === this.currentCategory) opt.selected = true;
       select.appendChild(opt);
     });
-
-    select.addEventListener('change', (e) => {
-      this.setCategory(e.target.value);
-    });
   }
 
   initEvents() {
+    const modeSelect = document.getElementById('bg-mode-select');
+    if (modeSelect) {
+      modeSelect.addEventListener('change', (e) => {
+        this.setMode(e.target.value);
+      });
+    }
+
+    const catSelect = document.getElementById('bg-category-select');
+    if (catSelect) {
+      catSelect.addEventListener('change', (e) => {
+        this.setCategory(e.target.value);
+      });
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (this.slideshowInterval) {
