@@ -1349,19 +1349,20 @@ html, body {
   }
 
   .bg-slide-controls {
-    top: calc(50% + min(60vh, 36vw, 270px) / 2 + 8px) !important;
-    padding: 0.22rem 0.38rem !important;
+    top: calc(43% + min(54vh, 34vw, 240px) / 2 + 8px) !important;
+    padding: 0.2rem 0.36rem !important;
   }
 
   .bg-ctrl-btn {
-    width: 28px !important;
-    height: 28px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
 
-  /* Halo Central em Landscape: Ampliado e Centralizado */
+  /* Halo Central em Landscape: Centralizado sem colidir com bubble ou dock */
   .sigils-overlay-layer {
-    width: min(60vh, 36vw, 270px) !important;
-    height: min(60vh, 36vw, 270px) !important;
+    top: 43% !important;
+    width: min(54vh, 34vw, 240px) !important;
+    height: min(54vh, 34vw, 240px) !important;
     aspect-ratio: 1 / 1 !important;
   }
 
