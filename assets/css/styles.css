@@ -905,7 +905,8 @@ html, body {
   transform: scale(1.06) !important;
 }
 
-.bg-main-image {
+.bg-main-image,
+.bg-main-video {
   position: relative !important;
   z-index: 1 !important;
   width: 100% !important;
@@ -914,6 +915,18 @@ html, body {
   object-fit: contain;
   object-position: center center;
   transition: filter 0.5s ease !important;
+}
+
+.bg-main-video {
+  display: none !important;
+}
+
+.bg-main-video.is-active {
+  display: block !important;
+}
+
+.bg-main-image.is-hidden {
+  display: none !important;
 }
 
 #bg-dim-overlay {
