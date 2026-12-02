@@ -392,10 +392,7 @@ class BackgroundEngine {
       celestial: 'Celestial',
       horror: 'Abissal',
       satanic: 'Arcano',
-      'all-models': 'All Models (Dreamboard)',
-      'fiat-uno': 'Fiat Uno (Dreamboard)',
-      motinha: 'Motinha (Dreamboard)',
-      tattoo: 'Tattoo (Dreamboard)'
+      'dreamboard-unificado': 'Dreamboard Unificado (Models · Uno · Motinha · Tattoo)'
     };
 
     select.innerHTML = '';
