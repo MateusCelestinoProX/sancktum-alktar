@@ -79,7 +79,7 @@
       "file_type": "code",
       "norm_label": "asciisphereengine",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L108"
+      "source_location": "L109"
     },
     {
       "id": "assets_js_hypnotic_canvas_chaosphereparticleengine",
@@ -105,7 +105,7 @@
       "file_type": "code",
       "norm_label": "hypnoticstageengine",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L184"
+      "source_location": "L186"
     },
     {
       "id": "assets_js_ambient_sound_ambientsoundengine",
@@ -4351,7 +4351,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L109"
+      "source_location": "L110"
     },
     {
       "id": "assets_js_hypnotic_canvas_asciisphereengine_draw",
@@ -4363,7 +4363,7 @@
       "file_type": "code",
       "norm_label": ".draw()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L154"
+      "source_location": "L156"
     },
     {
       "id": "assets_js_hypnotic_canvas_asciisphereengine_init",
@@ -4375,7 +4375,7 @@
       "file_type": "code",
       "norm_label": ".init()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L120"
+      "source_location": "L121"
     },
     {
       "id": "assets_js_hypnotic_canvas_asciisphereengine_resize",
@@ -4387,7 +4387,7 @@
       "file_type": "code",
       "norm_label": ".resize()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L135"
+      "source_location": "L136"
     },
     {
       "id": "assets_js_hypnotic_canvas_asciisphereengine_rotate",
@@ -4399,7 +4399,7 @@
       "file_type": "code",
       "norm_label": ".rotate()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L141"
+      "source_location": "L143"
     },
     {
       "id": "assets_js_hypnotic_canvas_chaosphereparticleengine_constructor",
@@ -4423,7 +4423,7 @@
       "file_type": "code",
       "norm_label": ".draw()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L45"
+      "source_location": "L46"
     },
     {
       "id": "assets_js_hypnotic_canvas_chaosphereparticleengine_init",
@@ -4459,7 +4459,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L185"
+      "source_location": "L187"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_initlisteners",
@@ -4471,7 +4471,7 @@
       "file_type": "code",
       "norm_label": ".initlisteners()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L203"
+      "source_location": "L205"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_initshaderprogram",
@@ -4483,7 +4483,7 @@
       "file_type": "code",
       "norm_label": ".initshaderprogram()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L320"
+      "source_location": "L322"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_loop2d",
@@ -4495,7 +4495,7 @@
       "file_type": "code",
       "norm_label": ".loop2d()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L308"
+      "source_location": "L310"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_loopwebgl",
@@ -4507,7 +4507,7 @@
       "file_type": "code",
       "norm_label": ".loopwebgl()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L640"
+      "source_location": "L642"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_resize",
@@ -4519,7 +4519,7 @@
       "file_type": "code",
       "norm_label": ".resize()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L220"
+      "source_location": "L222"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_start",
@@ -4531,7 +4531,7 @@
       "file_type": "code",
       "norm_label": ".start()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L245"
+      "source_location": "L247"
     },
     {
       "id": "assets_js_hypnotic_canvas_hypnoticstageengine_stop",
@@ -4543,7 +4543,7 @@
       "file_type": "code",
       "norm_label": ".stop()",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L285"
+      "source_location": "L287"
     },
     {
       "id": "assets_js_vendor_gsap_min_aa",
@@ -10538,7 +10538,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -10550,7 +10550,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L163",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -10562,7 +10562,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L121",
+      "source_location": "L122",
       "weight": 1.0
     },
     {
@@ -10586,7 +10586,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -10610,7 +10610,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L197",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -10622,7 +10622,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L198",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -10634,7 +10634,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L200",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -10646,7 +10646,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L204",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -10658,7 +10658,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L248",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -10670,7 +10670,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L249",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
@@ -10682,7 +10682,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L270",
+      "source_location": "L272",
       "weight": 1.0
     },
     {
@@ -10694,7 +10694,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L280",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -10706,7 +10706,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L282",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -25938,7 +25938,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L108",
+      "source_location": "L109",
       "weight": 1.0
     },
     {
@@ -25960,7 +25960,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L184",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -34067,7 +34067,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L109",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -34078,7 +34078,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L120",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -34089,7 +34089,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L135",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -34100,7 +34100,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L141",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -34111,7 +34111,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L154",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -34155,7 +34155,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -34166,7 +34166,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L185",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -34177,7 +34177,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L203",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -34188,7 +34188,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L220",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -34199,7 +34199,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L245",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -34210,7 +34210,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L285",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -34221,7 +34221,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L308",
+      "source_location": "L310",
       "weight": 1.0
     },
     {
@@ -34232,7 +34232,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L320",
+      "source_location": "L322",
       "weight": 1.0
     },
     {
@@ -34243,7 +34243,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "assets/js/hypnotic_canvas.js",
-      "source_location": "L640",
+      "source_location": "L642",
       "weight": 1.0
     },
     {
@@ -35712,5 +35712,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8637241c8d473c30e892c153ab6d6e870216192d"
+  "built_at_commit": "dfbf349de7f607237bc0471e51aa523c1d217c81"
 }

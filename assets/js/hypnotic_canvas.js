@@ -38,8 +38,9 @@ class ChaosphereParticleEngine {
 
   resize() {
     if (!this.canvas) return;
-    this.width = this.canvas.width = window.innerWidth;
-    this.height = this.canvas.height = window.innerHeight;
+    const _s = (window.devicePixelRatio || 1) > 1.5 ? 0.5 : 0.7;
+    this.width = this.canvas.width = Math.max(1, Math.floor(window.innerWidth * _s));
+    this.height = this.canvas.height = Math.max(1, Math.floor(window.innerHeight * _s));
   }
 
   draw() {
@@ -134,8 +135,9 @@ class AsciiSphereEngine {
 
   resize() {
     if (!this.canvas) return;
-    this.width = this.canvas.width = window.innerWidth;
-    this.height = this.canvas.height = window.innerHeight;
+    const _s = (window.devicePixelRatio || 1) > 1.5 ? 0.5 : 0.7;
+    this.width = this.canvas.width = Math.max(1, Math.floor(window.innerWidth * _s));
+    this.height = this.canvas.height = Math.max(1, Math.floor(window.innerHeight * _s));
   }
 
   rotate(pos, dir, ang) {
@@ -639,6 +641,24 @@ class HypnoticStageEngine {
 
   loopWebGL() {
     if (!this.isActive || !this.gl || !this.program) return;
+    if (typeof document !== 'undefined' && document.hidden) {
+      if (!this._visHooked) {
+        this._visHooked = true;
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && this.isActive && !this._rafBusy) this.loopWebGL();
+        }, { passive: true });
+      }
+      this._rafBusy = false;
+      return;
+    }
+    this._rafBusy = true;
+    const _now = performance.now();
+    const _min = (typeof document !== 'undefined' && document.hasFocus?.() === false) ? 95 : 31;
+    if (this._lastWebglDraw && _now - this._lastWebglDraw < _min) {
+      this.animFrameId = requestAnimationFrame(() => this.loopWebGL());
+      return;
+    }
+    this._lastWebglDraw = _now;
     const gl = this.gl;
     const elapsed = (performance.now() - this.startTime) * 0.001;
 
